@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trading Bot Status</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="login-page">
+        <h2>Login to Trading Bot Status</h2>
+        <input type="email" id="email" placeholder="Email" />
+        <input type="password" id="password" placeholder="Password" />
+        <button id="login-btn">Login</button>
+        <div id="login-error" class="error"></div>
+    </div>
+
+    <!-- Main Page -->
+    <div id="main-page" class="hidden">
+        <div class="topbar">
+            <div class="logo">TradingBot</div>
+            <div class="nav-links">
+                <span>Overview</span>
+                <span>Activity Log</span>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="sidebar">
+                <ul>
+                    <li class="active">🏠 Overview</li>
+                    <li>📜 Activity Log</li>
+                </ul>
+            </div>
+
+            <div class="main">
+                <div class="status-panel">
+                    <h1>Status</h1>
+                    <div id="status" class="status">Waiting for updates...</div>
+                </div>
+
+                <div class="log-panel">
+                    <h2>Activity Log</h2>
+                    <div id="log" class="log"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Firebase config (replace with your project config)
+    const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.appspot.com",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const loginPage = document.getElementById("login-page");
+    const mainPage = document.getElementById("main-page");
+    const loginBtn = document.getElementById("login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const loginError = document.getElementById("login-error");
+
+    loginBtn.addEventListener("click", () => {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        auth.signInWithEmailAndPassword(email, password)
+            .then(() => {
+                loginPage.style.display = "none";
+                mainPage.classList.remove("hidden");
+                startSSE();
+            })
+            .catch(err => loginError.textContent = err.message);
+    });
+
+    logoutBtn.addEventListener("click", () => {
+        auth.signOut().then(() => {
+            mainPage.classList.add("hidden");
+            loginPage.style.display = "flex";
+        });
+    });
+
+    auth.onAuthStateChanged(user => {
+        if (user) {
+            loginPage.style.display = "none";
+            mainPage.classList.remove("hidden");
+            startSSE();
+        } else {
+            mainPage.classList.add("hidden");
+            loginPage.style.display = "flex";
+        }
+    });
+
+    function startSSE() {
+        const logDiv = document.getElementById("log");
+        const statusDiv = document.getElementById("status");
+
+        const evtSource = new EventSource("https://YOUR_SERVER_URL/events"); // replace with your backend URL
+
+        evtSource.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+            const msg = data.message;
+
+            const time = new Date().toLocaleTimeString();
+            logDiv.innerHTML = `<div>[${time}] ${msg}</div>` + logDiv.innerHTML;
+            statusDiv.innerText = msg;
+        };
+    }
+</script>
+</body>
+</html>

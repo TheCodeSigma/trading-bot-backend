@@ -1,0 +1,43 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: #1e1e1e; color: #fff; display: flex; flex-direction: column; height: 100vh; }
+
+/* Login page */
+.hidden { display: none; }
+.login-page {
+    display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; gap: 10px;
+}
+.login-page input { padding: 10px; width: 250px; border-radius: 5px; border: none; outline: none; }
+.login-page button { padding: 10px 20px; background-color: #3ba55d; border: none; border-radius: 5px; color: #1e1e1e; cursor: pointer; font-weight: bold; }
+.error { color: red; margin-top: 5px; }
+
+/* Top navigation bar */
+.topbar { background-color: #2c2f33; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 2px solid #3ba55d; }
+.topbar .logo { font-weight: bold; font-size: 18px; color: #3ba55d; }
+.topbar .nav-links span, .topbar .nav-links button { margin-left: 20px; cursor: pointer; transition: 0.2s; }
+.topbar .nav-links span:hover, .topbar .nav-links button:hover { color: #1e1e1e; background-color: #3ba55d; padding: 5px 10px; border-radius: 5px; }
+
+/* Container */
+.container { display: flex; flex: 1; overflow: hidden; }
+.sidebar { width: 220px; background-color: #2c2f33; padding: 20px; border-right: 2px solid #3ba55d; }
+.sidebar ul { list-style: none; }
+.sidebar ul li { padding: 10px; margin-bottom: 10px; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+.sidebar ul li.active, .sidebar ul li:hover { background-color: #3ba55d; color: #1e1e1e; }
+
+.main { flex: 1; padding: 30px; display: flex; flex-direction: column; gap: 30px; overflow-y: auto; }
+.status-panel { background-color: #2c2f33; padding: 20px; border-left: 5px solid #3ba55d; border-radius: 8px; }
+.status-panel h1 { margin-bottom: 15px; color: #3ba55d; }
+.status { font-size: 20px; }
+.log-panel { background-color: #23272a; padding: 20px; border-radius: 8px; height: 300px; overflow-y: scroll; }
+.log-panel h2 { margin-bottom: 15px; color: #3ba55d; }
+.log div { margin-bottom: 8px; padding: 5px; border-left: 3px solid #3ba55d; }
+.log-panel::-webkit-scrollbar { width: 8px; }
+.log-panel::-webkit-scrollbar-thumb { background-color: #3ba55d; border-radius: 4px; }
+
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+    .sidebar { width: 100%; display: flex; justify-content: space-around; border-right: none; border-bottom: 2px solid #3ba55d; }
+    .sidebar ul { display: flex; gap: 20px; }
+    .sidebar ul li { margin-bottom: 0; }
+}
